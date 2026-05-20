@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Доска задач</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>📌 Доска задач</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="register.html">Регистрация</a>
+        <a href="login.html">Авторизация</a>
+        <a href="books.html">Книги</a>
+        <a href="loans.html">Выдачи</a>
+        <a href="users.html">Пользователи</a>
+        <a href="taskboard.html" class="active">✅ Доска задач</a>
+    </nav>
+
+    <main class="taskboard-container">
+        <!-- Описание -->
+        <section class="taskboard-description">
+            <p>🗂️ Планируйте учебные, рабочие и личные задачи. Перетаскивайте карточки между колонками, редактируйте, удаляйте — всё сохраняется в браузере.</p>
+        </section>
+
+        <!-- Форма добавления -->
+        <section class="add-task-form">
+            <h2>➕ Новая задача</h2>
+            <input type="text" id="taskTitle" placeholder="Название задачи *" required>
+            <textarea id="taskDesc" placeholder="Описание (необязательно)" rows="2"></textarea>
+            <button id="addTaskBtn">Добавить задачу</button>
+        </section>
+
+        <!-- Панель фильтрации и сортировки -->
+        <section class="filter-sort-panel">
+            <div class="filter-group">
+                <label>🔍 Фильтр по статусу:</label>
+                <select id="statusFilter">
+                    <option value="all">Все задачи</option>
+                    <option value="queue">📋 Ожидает</option>
+                    <option value="inprogress">⚙️ В работе</option>
+                    <option value="review">🔎 На проверке</option>
+                    <option value="done">✅ Завершено</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>🔎 Поиск по названию:</label>
+                <input type="text" id="searchInput" placeholder="Введите текст...">
+            </div>
+            <div class="filter-group">
+                <label>📅 Сортировка:</label>
+                <select id="sortBy">
+                    <option value="date_desc">Новые сначала</option>
+                    <option value="date_asc">Старые сначала</option>
+                    <option value="title_asc">Название (А→Я)</option>
+                    <option value="title_desc">Название (Я→А)</option>
+                </select>
+            </div>
+            <button id="resetFiltersBtn" class="reset-btn">Сбросить фильтры</button>
+        </section>
+
+        <!-- Счётчик задач и уведомления -->
+        <div class="stats-notify">
+            <div class="task-counter">📊 Всего задач: <span id="totalTasksCount">0</span></div>
+            <div id="notificationArea" class="notification-area">✨ Готово к работе</div>
+        </div>
+
+        <!-- Канбан-доска -->
+        <div class="kanban-board">
+           
+            <div class="column" data-status="queue">
+                <div class="column-header">
+                    <h3>📋 Ожидает</h3>
+                    <span class="task-count" id="queueCount">0</span>
+                </div>
+                <div class="tasks-container" id="queueTasks"></div>
+            </div>
+           
+            <div class="column" data-status="inprogress">
+                <div class="column-header">
+                    <h3>⚙️ В работе</h3>
+                    <span class="task-count" id="inprogressCount">0</span>
+                </div>
+                <div class="tasks-container" id="inprogressTasks"></div>
+            </div>
+            
+            <div class="column" data-status="review">
+                <div class="column-header">
+                    <h3>🔎 На проверке</h3>
+                    <span class="task-count" id="reviewCount">0</span>
+                </div>
+                <div class="tasks-container" id="reviewTasks"></div>
+            </div>
+         
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h3>✅ Завершено</h3>
+                    <span class="task-count" id="doneCount">0</span>
+                </div>
+                <div class="tasks-container" id="doneTasks"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно редактирования -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>✏️ Редактировать задачу</h3>
+            <input type="text" id="editTitle" placeholder="Название задачи">
+            <textarea id="editDesc" placeholder="Описание задачи" rows="3"></textarea>
+            <button id="saveEditBtn">Сохранить</button>
+        </div>
+    </div>
+
+    <script src="taskboard.js"></script>
+</body>
+</html>
